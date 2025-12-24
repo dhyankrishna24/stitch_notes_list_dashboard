@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Keep Clone - Archive and Trash</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#2b8cee",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              "surface-dark": "#1c2630",
+              "surface-light": "#ffffff",
+              "surface-highlight": "#283039",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.5rem", 
+              "xl": "0.75rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px; 
+            line-height: 1; 
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white h-screen flex overflow-hidden selection:bg-primary/30">
+<!-- Sidebar -->
+<aside class="w-64 bg-background-dark border-r border-surface-highlight flex-col hidden md:flex shrink-0">
+<a href="../notes_list_dashboard/code.html" class="flex items-center gap-3 px-6 py-5 hover:opacity-80 transition-opacity">
+<div class="bg-primary/20 p-2 rounded-lg text-primary">
+<span class="material-symbols-outlined">description</span>
+</div>
+<h1 class="text-white text-lg font-bold leading-normal">Keep Clone</h1>
+</a>
+<nav class="flex flex-col gap-1 px-3 mt-2">
+<!-- Notes -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-full hover:bg-surface-highlight text-gray-300 transition-colors" href="../notes_list_dashboard/code.html">
+<span class="material-symbols-outlined text-gray-400">lightbulb</span>
+<span class="text-sm font-medium">Notes</span>
+</a>
+<!-- Reminders -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-full hover:bg-surface-highlight text-gray-300 transition-colors" href="../notes_list_dashboard/code.html">
+<span class="material-symbols-outlined text-gray-400">notifications</span>
+<span class="text-sm font-medium">Reminders</span>
+</a>
+<div class="h-px bg-surface-highlight my-2 mx-4"></div>
+<!-- Archive -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-full hover:bg-surface-highlight text-gray-300 transition-colors group" href="#">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-white">archive</span>
+<span class="text-sm font-medium">Archive</span>
+</a>
+<!-- Trash (Active) -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-full bg-surface-highlight/50 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">delete</span>
+<span class="text-sm font-medium">Trash</span>
+</a>
+</nav>
+<div class="mt-auto p-4 text-xs text-gray-500 text-center">
+            © 2024 Keep Clone Inc.
+        </div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col h-full relative w-full">
+<!-- Top Navigation Bar -->
+<header class="h-16 border-b border-surface-highlight flex items-center justify-between px-4 md:px-8 bg-background-dark shrink-0 z-20">
+<div class="flex items-center gap-4 md:hidden">
+<button class="text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h2 class="text-white text-lg font-bold">Trash</h2>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-2xl mx-4 hidden md:block">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-gray-500 group-focus-within:text-white transition-colors">search</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-2.5 rounded-lg bg-surface-highlight border-none text-white placeholder-gray-500 focus:ring-2 focus:ring-primary focus:bg-white/10 transition-all sm:text-sm" placeholder="Search notes..." type="text"/>
+</div>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-4">
+<button class="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-surface-highlight" title="Refresh">
+<span class="material-symbols-outlined">refresh</span>
+</button>
+<button class="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-surface-highlight md:hidden">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="w-px h-6 bg-surface-highlight mx-1"></div>
+<button id="themeToggle" class="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-surface-highlight" title="Toggle theme">
+<span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+</button>
+<a href="../settings/code.html" class="text-gray-400 hover:text-white transition-colors p-2 rounded-full hover:bg-surface-highlight">
+<span class="material-symbols-outlined">settings</span>
+</a>
+<div class="size-9 rounded-full bg-cover bg-center ml-2 border border-surface-highlight" data-alt="User profile avatar gradient" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAZH0bBv-M8HyBTwbB8Boi59UTsaulXi9uDqYpPCNJJ3qv8UXxxDT6Do9D9X4ki8wkybcOnN_qsYvjTyrZf4UJasX9RdI5TcIw0bHLl1dvRpFX1p_aLECP-bj-rjphlwobE9OQN7HHQCZDlHgMlTWE8x2wL0B-S-mHp79jyTw0wXCNNqQXU0oxvpsHuC9kd4161y47z9figKZAbOpXEjVRFfoLBKUX7TY8dJ9qeLCkXEHwIceLB2u5cvIpRLwLpxpALopWcdfSm-5s");'></div>
+</div>
+</header>
+<!-- Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar bg-background-light dark:bg-background-dark scroll-smooth">
+<div class="max-w-[1200px] mx-auto p-4 md:p-8 flex flex-col gap-12">
+<!-- SECTION: ARCHIVE -->
+<section>
+<div class="mb-6 flex items-baseline gap-4 border-b border-surface-highlight/30 pb-4">
+<h2 class="text-2xl font-bold text-white tracking-tight">Archive</h2>
+<span class="text-sm text-gray-500">Archived notes are safely stored here.</span>
+</div>
+<!-- Masonry-like Grid -->
+<div class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4">
+<!-- Archived Note 1 -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-4 flex flex-col gap-3 group transition-all hover:border-gray-600 hover:shadow-lg relative">
+<h3 class="text-white text-base font-bold leading-tight">Q4 Marketing Strategy</h3>
+<p class="text-gray-400 text-sm font-normal leading-relaxed">Review the budget allocation for social media campaigns. Focus on Q4 growth targets and influencer partnerships.</p>
+<div class="flex flex-wrap gap-2 mt-2">
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary text-xs font-medium">Work</span>
+<span class="px-2 py-0.5 rounded bg-surface-highlight text-gray-400 text-xs font-medium">Q4</span>
+</div>
+<!-- Hover Actions -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2 right-2 flex gap-1 bg-surface-dark/90 rounded-lg p-1 shadow-sm backdrop-blur-sm">
+<button class="p-1.5 text-gray-400 hover:text-white hover:bg-surface-highlight rounded-md" title="Unarchive">
+<span class="material-symbols-outlined text-[18px]">unarchive</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-red-400 hover:bg-surface-highlight rounded-md" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Archived Note 2 -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-0 flex flex-col gap-3 group transition-all hover:border-gray-600 hover:shadow-lg relative overflow-hidden">
+<div class="h-40 w-full bg-cover bg-center" data-alt="Brunch recipe flatlay with food ingredients" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQN0ri3kXBZk_x751Nu67ByybFWmZIUZnrXmGlrEEDJfb9EYx86b-KwK2HBXoX6GkPyjiWCM7OWDsTBD_Mr4hcPgCIK6JktGM5vwWub-SBxCSbY0tLE2h-rPj05Jn2XCA1q3HNJXs2Aki3d2gFP_WSMhDzuvZmdp42W-W4RihIrCA-l-9cBhMRMJWLZzfTkk39J2bmpdLnL7g5feUQb1K0sFyQwaSqxLKk067HjS1Ftz7RD2VVa_FxCInjl19wQkRVWDeQTJ495FI");'></div>
+<div class="p-4 pt-2 flex flex-col gap-2">
+<h3 class="text-white text-base font-bold leading-tight">Sunday Brunch Recipes</h3>
+<p class="text-gray-400 text-sm font-normal leading-relaxed">Avocado toast variations, mimosas, and that new pancake mix we bought.</p>
+</div>
+<!-- Hover Actions -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2 right-2 flex gap-1 bg-black/60 rounded-lg p-1 shadow-sm backdrop-blur-sm">
+<button class="p-1.5 text-white hover:bg-white/20 rounded-md" title="Unarchive">
+<span class="material-symbols-outlined text-[18px]">unarchive</span>
+</button>
+<button class="p-1.5 text-white hover:text-red-300 hover:bg-white/20 rounded-md" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Archived Note 3 -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-4 flex flex-col gap-3 group transition-all hover:border-gray-600 hover:shadow-lg relative">
+<h3 class="text-white text-base font-bold leading-tight">Gift Ideas - Mom</h3>
+<ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
+<li>Gardening gloves</li>
+<li>New kindle case</li>
+<li>Subscription to Tea Monthly</li>
+</ul>
+<!-- Hover Actions -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute top-2 right-2 flex gap-1 bg-surface-dark/90 rounded-lg p-1 shadow-sm backdrop-blur-sm">
+<button class="p-1.5 text-gray-400 hover:text-white hover:bg-surface-highlight rounded-md" title="Unarchive">
+<span class="material-symbols-outlined text-[18px]">unarchive</span>
+</button>
+<button class="p-1.5 text-gray-400 hover:text-red-400 hover:bg-surface-highlight rounded-md" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION: TRASH -->
+<section>
+<!-- Trash Header Banner -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 mb-6 bg-surface-highlight/30 rounded-xl border border-surface-highlight border-l-4 border-l-primary/50">
+<div class="flex flex-col gap-1">
+<h2 class="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-400">delete</span>
+                                Trash
+                            </h2>
+<p class="text-gray-400 text-sm">Notes in Trash are permanently deleted after 7 days.</p>
+</div>
+<button class="flex items-center justify-center gap-2 px-6 py-2.5 bg-surface-highlight hover:bg-surface-highlight/80 text-primary font-semibold text-sm rounded-lg transition-colors border border-transparent hover:border-primary/20">
+<span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+                            Empty Trash
+                        </button>
+</div>
+<!-- Trash Grid -->
+<div class="columns-1 md:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4 opacity-90">
+<!-- Trashed Note 1 -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-4 flex flex-col gap-3 group transition-all hover:border-primary/40 hover:shadow-lg relative">
+<h3 class="text-gray-300 text-base font-bold leading-tight decoration-slice line-through decoration-gray-600">Meeting Notes: Project Alpha</h3>
+<p class="text-gray-500 text-sm font-normal leading-relaxed">Launch timeline requires update by Friday. Team needs to sync on API deliverables.</p>
+<!-- Hover Actions (Trash Specific) -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 flex gap-2">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors" title="Restore">
+<span class="material-symbols-outlined text-[20px]">restore_from_trash</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-full transition-colors" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+</button>
+</div>
+</div>
+<!-- Trashed Note 2 -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-4 flex flex-col gap-3 group transition-all hover:border-primary/40 hover:shadow-lg relative">
+<h3 class="text-gray-300 text-base font-bold leading-tight line-through decoration-gray-600">Old Grocery List</h3>
+<p class="text-gray-500 text-sm font-normal leading-relaxed">Milk, eggs, bread, spinach, greek yogurt...</p>
+<!-- Hover Actions -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 flex gap-2">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors" title="Restore">
+<span class="material-symbols-outlined text-[20px]">restore_from_trash</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-full transition-colors" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+</button>
+</div>
+</div>
+<!-- Trashed Note 3 (Image) -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-0 flex flex-col gap-3 group transition-all hover:border-primary/40 hover:shadow-lg relative overflow-hidden grayscale hover:grayscale-0">
+<div class="h-32 w-full bg-cover bg-center opacity-60" data-alt="Abstract colorful paint splash art" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDNhizHvz5xWHxtKe4UCRebpoCu8UCthH5HTpYM5xR5LKxDVxOf0pt1g0jsf8koyVZKYptGJcObVwEXqbW_NznWHBCpWKLu24_LPi4YRI96XFHGdgSeS8tUiQkpPLQ7LxsBw45bvREOy0BDbXTdkBWX5L0BVmbwPzAhKNTa1bm9WN8VYexqv7MZU3dUkRdi8YMDZeJIOz5Q6t8e3G0abrSG91ephoVty26kiyiz8AeEXnhBmedP6Kf-MCEeDMzqoUaz0UVPvjxs4xI");'></div>
+<div class="p-4 pt-2 flex flex-col gap-2">
+<h3 class="text-gray-300 text-base font-bold leading-tight line-through decoration-gray-600">Design Inspiration</h3>
+<p class="text-gray-500 text-sm font-normal leading-relaxed">Color palettes for the new dashboard UI.</p>
+</div>
+<!-- Hover Actions -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 flex gap-2 bg-surface-dark/80 rounded-full p-1 shadow-lg backdrop-blur">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors" title="Restore">
+<span class="material-symbols-outlined text-[20px]">restore_from_trash</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-full transition-colors" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+</button>
+</div>
+</div>
+<!-- Trashed Note 4 -->
+<div class="break-inside-avoid rounded-xl border border-surface-highlight bg-surface-dark p-4 flex flex-col gap-3 group transition-all hover:border-primary/40 hover:shadow-lg relative bg-red-900/10 border-red-900/20">
+<h3 class="text-gray-300 text-base font-bold leading-tight line-through decoration-gray-600">Draft: Resignation Letter</h3>
+<p class="text-gray-500 text-sm font-normal leading-relaxed">To whom it may concern, I am writing to formally resign...</p>
+<!-- Hover Actions -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-3 right-3 flex gap-2">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors" title="Restore">
+<span class="material-symbols-outlined text-[20px]">restore_from_trash</span>
+</button>
+<button class="p-2 text-gray-400 hover:text-red-500 hover:bg-red-500/10 rounded-full transition-colors" title="Delete Forever">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<div class="h-10"></div> <!-- Bottom Spacer -->
+</div>
+</main>
+<!-- Create Note FAB -->
+<a href="../note_editor/code.html" class="fixed bottom-8 right-8 bg-primary hover:bg-blue-600 text-white p-4 rounded-2xl shadow-lg shadow-primary/30 transition-all hover:scale-105 flex items-center gap-2 z-30" title="Create Note">
+<span class="material-symbols-outlined">add</span>
+<span class="font-medium hidden sm:inline">New Note</span>
+</a>
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-surface-highlight text-white px-4 py-3 rounded-lg shadow-2xl border border-gray-700 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none z-50">
+<span id="toastMessage" class="text-sm font-medium">Note moved to Trash</span>
+<button id="undoBtn" class="text-primary text-sm font-bold hover:underline hidden">Undo</button>
+</div>
+
+<!-- Confirm Delete Modal -->
+<div id="confirmModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200">
+<div class="bg-surface-dark rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl border border-surface-highlight">
+<h3 id="modalTitle" class="text-xl font-bold text-white mb-2">Delete Permanently?</h3>
+<p id="modalMessage" class="text-gray-400 text-sm mb-6">This note will be deleted forever and cannot be recovered.</p>
+<div class="flex gap-3 justify-end">
+<button id="cancelModal" class="px-4 py-2 bg-surface-highlight text-gray-300 rounded-lg text-sm font-medium hover:bg-surface-highlight/80 transition-colors">Cancel</button>
+<button id="confirmModal" class="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors">Delete</button>
+</div>
+</div>
+</div>
+
+<script>
+// Toast notification
+let lastAction = null;
+function showToast(message, showUndo = false) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    const undoBtn = document.getElementById('undoBtn');
+    toastMessage.textContent = message;
+    undoBtn.classList.toggle('hidden', !showUndo);
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+    }, 3000);
+}
+
+// Undo button
+document.getElementById('undoBtn').addEventListener('click', function() {
+    if (lastAction && lastAction.element && lastAction.parent) {
+        lastAction.parent.appendChild(lastAction.element);
+        showToast('Action undone');
+        lastAction = null;
+    }
+});
+
+// Modal functions
+const modal = document.getElementById('confirmModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalMessage = document.getElementById('modalMessage');
+const cancelBtn = document.getElementById('cancelModal');
+const confirmBtn = document.getElementById('confirmModal');
+let pendingDelete = null;
+
+function showModal(title, message, callback) {
+    modalTitle.textContent = title;
+    modalMessage.textContent = message;
+    pendingDelete = callback;
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+}
+
+function hideModal() {
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100');
+    pendingDelete = null;
+}
+
+cancelBtn.addEventListener('click', hideModal);
+modal.addEventListener('click', function(e) {
+    if (e.target === this) hideModal();
+});
+
+document.querySelector('#confirmModal + div button:last-child, .bg-red-600').addEventListener('click', function() {
+    if (pendingDelete) {
+        pendingDelete();
+        hideModal();
+    }
+});
+
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const html = document.documentElement;
+
+function updateThemeIcon() {
+    themeIcon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+}
+
+themeToggle.addEventListener('click', function() {
+    html.classList.toggle('dark');
+    const isDark = html.classList.contains('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    updateThemeIcon();
+    showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+});
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+    html.classList.remove('dark');
+} else if (savedTheme === 'dark') {
+    html.classList.add('dark');
+}
+updateThemeIcon();
+
+// Refresh button
+document.querySelector('button[title="Refresh"]').addEventListener('click', function() {
+    this.querySelector('.material-symbols-outlined').classList.add('animate-spin');
+    setTimeout(() => {
+        this.querySelector('.material-symbols-outlined').classList.remove('animate-spin');
+        showToast('Refreshed');
+    }, 1000);
+});
+
+// Search functionality
+const searchInput = document.querySelector('input[placeholder="Search notes..."]');
+searchInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    document.querySelectorAll('.break-inside-avoid').forEach(note => {
+        const title = note.querySelector('h3')?.textContent.toLowerCase() || '';
+        const content = note.querySelector('p')?.textContent.toLowerCase() || '';
+        note.style.display = (title.includes(query) || content.includes(query)) ? '' : 'none';
+    });
+});
+
+// Unarchive buttons
+document.querySelectorAll('button[title="Unarchive"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const noteCard = this.closest('.break-inside-avoid');
+        const parent = noteCard.parentElement;
+        lastAction = { element: noteCard.cloneNode(true), parent };
+        noteCard.style.opacity = '0';
+        noteCard.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            noteCard.remove();
+            showToast('Note unarchived', true);
+        }, 200);
+    });
+});
+
+// Delete buttons (move to trash)
+document.querySelectorAll('button[title="Delete"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const noteCard = this.closest('.break-inside-avoid');
+        const parent = noteCard.parentElement;
+        lastAction = { element: noteCard.cloneNode(true), parent };
+        noteCard.style.opacity = '0';
+        noteCard.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            noteCard.remove();
+            showToast('Note moved to Trash', true);
+        }, 200);
+    });
+});
+
+// Restore buttons
+document.querySelectorAll('button[title="Restore"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const noteCard = this.closest('.break-inside-avoid');
+        const parent = noteCard.parentElement;
+        lastAction = { element: noteCard.cloneNode(true), parent };
+        noteCard.style.opacity = '0';
+        noteCard.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            noteCard.remove();
+            showToast('Note restored', true);
+        }, 200);
+    });
+});
+
+// Delete Forever buttons
+document.querySelectorAll('button[title="Delete Forever"]').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const noteCard = this.closest('.break-inside-avoid');
+        showModal(
+            'Delete Permanently?',
+            'This note will be deleted forever and cannot be recovered.',
+            () => {
+                noteCard.style.opacity = '0';
+                noteCard.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    noteCard.remove();
+                    showToast('Note permanently deleted');
+                }, 200);
+            }
+        );
+    });
+});
+
+// Empty Trash button
+document.querySelector('button:has(.material-symbols-outlined.text-\\[18px\\])').addEventListener('click', function() {
+    if (this.textContent.includes('Empty Trash')) {
+        const trashNotes = document.querySelectorAll('section:last-of-type .break-inside-avoid');
+        if (trashNotes.length === 0) {
+            showToast('Trash is already empty');
+            return;
+        }
+        showModal(
+            'Empty Trash?',
+            `${trashNotes.length} note(s) will be permanently deleted. This action cannot be undone.`,
+            () => {
+                trashNotes.forEach(note => {
+                    note.style.opacity = '0';
+                    note.style.transform = 'scale(0.9)';
+                });
+                setTimeout(() => {
+                    trashNotes.forEach(note => note.remove());
+                    showToast('Trash emptied');
+                }, 200);
+            }
+        );
+    }
+});
+
+// Fix modal confirm button selector
+document.querySelectorAll('#confirmModal + div button, .bg-red-600').forEach(btn => {
+    if (btn.classList.contains('bg-red-600')) {
+        btn.addEventListener('click', function() {
+            if (pendingDelete) {
+                pendingDelete();
+                hideModal();
+            }
+        });
+    }
+});
+</script>
+</div>
+</body></html>

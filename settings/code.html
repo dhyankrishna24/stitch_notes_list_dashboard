@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KeepClone Settings</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-dark": "#1c2127",
+                        "border-dark": "#283039",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b4754;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #506070;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-white dark:bg-[#111418] px-4 md:px-10 py-3 z-20">
+<div class="flex items-center gap-4 md:gap-8">
+<a href="../notes_list_dashboard/code.html" class="flex items-center justify-center p-2 rounded-full hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors text-slate-600 dark:text-slate-300" title="Home">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a href="../notes_list_dashboard/code.html" class="flex items-center gap-3 text-slate-900 dark:text-white hover:opacity-80 transition-opacity">
+<div class="size-8 text-primary">
+<svg class="w-full h-full" fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em] hidden sm:block">KeepClone</h2>
+</a>
+<!-- Search Bar -->
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full overflow-hidden">
+<div class="text-slate-500 dark:text-[#9dabb9] flex border-none bg-slate-100 dark:bg-border-dark items-center justify-center pl-4 border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-border-dark focus:border-none h-full placeholder:text-slate-500 dark:placeholder:text-[#9dabb9] px-3 pl-2 text-sm font-normal leading-normal" placeholder="Search notes" value=""/>
+</div>
+</label>
+</div>
+<div class="flex items-center gap-4 md:gap-8">
+<button id="themeToggle" class="flex items-center justify-center rounded-full size-10 hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors text-slate-500 dark:text-slate-400" title="Toggle theme">
+<span class="material-symbols-outlined" id="themeIcon">dark_mode</span>
+</button>
+<button class="flex items-center justify-center rounded-full size-10 hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-slate-200 dark:ring-border-dark cursor-pointer" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAVHyB8hJeNY1gnasq-lNxtZpHIUN63A_S-ed4OIn6CXXa4Xj1DEnMb-jx7kgzc2ihnbi_WME_9GceHRNGYD41zfVXEqCUFPhXfM4QggFXv-6lY-TcJ1sGBulBN2c7BCgD9xgtzOTuh96F67DEWPRgEUULk2vMG8zeKbsoruLXe_3XJr8yXXp32Kbq_b1NryTef_0iui0120G49bqv9tj0NgY32UXcFgfjl8wqReWEB0phzdxpt7rsn_xcX-r2-RPusBMcCmgfNI3c");'></div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-20 lg:w-64 flex-none flex flex-col bg-white dark:bg-[#111418] border-r border-slate-200 dark:border-border-dark py-6 overflow-y-auto transition-all duration-300">
+<div class="px-4 mb-6">
+<h1 class="text-slate-900 dark:text-white text-xs font-bold uppercase tracking-wider text-opacity-50 dark:text-opacity-50 hidden lg:block">Settings</h1>
+</div>
+<nav class="flex flex-col gap-1 px-2">
+<!-- General -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-dark group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium leading-normal hidden lg:block">General</span>
+</a>
+<!-- Account (Active) -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border border-transparent dark:border-primary/20" href="#">
+<span class="material-symbols-outlined text-[24px] font-variation-settings-fill">person</span>
+<span class="text-sm font-medium leading-normal hidden lg:block">Account</span>
+</a>
+<!-- Appearance -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-dark group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">palette</span>
+<span class="text-sm font-medium leading-normal hidden lg:block">Appearance</span>
+</a>
+<!-- Sync & Data -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-dark group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">cloud_sync</span>
+<span class="text-sm font-medium leading-normal hidden lg:block">Sync &amp; Data</span>
+</a>
+<!-- About -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-dark group transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">info</span>
+<span class="text-sm font-medium leading-normal hidden lg:block">About</span>
+</a>
+</nav>
+<div class="mt-auto px-4 pt-6">
+<div class="p-4 rounded-xl bg-slate-100 dark:bg-surface-dark hidden lg:block">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary">diamond</span>
+<p class="text-slate-900 dark:text-white font-bold text-sm">Pro Plan</p>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Upgrade for unlimited storage and AI features.</p>
+<button class="w-full py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-white dark:text-black rounded hover:opacity-90 transition-opacity">Upgrade</button>
+</div>
+</div>
+</aside>
+<!-- Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-4 md:p-8 lg:px-12">
+<div class="max-w-4xl mx-auto flex flex-col gap-8 pb-20">
+<!-- Page Heading -->
+<div class="flex flex-col gap-2">
+<h1 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Account Settings</h1>
+<p class="text-slate-500 dark:text-[#9dabb9] text-base font-normal">Manage your profile details and preferences.</p>
+</div>
+<!-- Profile Header -->
+<div class="w-full bg-white dark:bg-[#111418] rounded-xl border border-slate-200 dark:border-border-dark p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
+<div class="flex gap-5 items-center">
+<div class="relative">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-20 md:size-24 ring-4 ring-slate-50 dark:ring-[#1c2127]" data-alt="Large profile picture of Alex Johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACwqnpwzXmwtVdXdmP4cZ6qkx813gI6uOz28Cc9hEcrH8vyZumZkS1y_GGWTYeuuWbmPmKVdK1gtSmiQdp6T0QT-qFkGxbfr3K3hOIAPFNttomsHGVXEmdrcPt7Zapw9KBgEXc8HEbshedLGN0Dor1jqq2ApIkd84QVExx1tzmBQjckBDRieiclyPzTkosDPXrqstfpOuHWNfzybuhqvyjSi3wHD-yMXw6AozB9wZ-KKXF-u_lTskQPJT9UPOuWEtegiknjO-yZhY");'></div>
+<button class="absolute bottom-0 right-0 p-1.5 bg-primary text-white rounded-full ring-2 ring-white dark:ring-[#111418] hover:bg-blue-600 transition-colors">
+<span class="material-symbols-outlined text-[16px] block">edit</span>
+</button>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Alex Johnson</h3>
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm md:text-base font-normal">alex.johnson@example.com</p>
+<span class="inline-flex mt-2 items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400 w-fit">Free Plan</span>
+</div>
+</div>
+<div class="flex gap-3 w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-4 py-2 bg-white dark:bg-surface-dark border border-slate-300 dark:border-border-dark text-slate-700 dark:text-white rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-[#2a3441] transition-colors">Change Avatar</button>
+</div>
+</div>
+</div>
+<!-- Personal Information Form -->
+<div class="flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold">Personal Information</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-white text-sm font-medium">Display Name</span>
+<input class="w-full rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-600 bg-white dark:bg-surface-dark h-12 px-4 text-base placeholder:text-slate-400" placeholder="Your name" value="Alex Johnson"/>
+</label>
+<label class="flex flex-col gap-2">
+<span class="text-slate-700 dark:text-white text-sm font-medium">Email Address</span>
+<div class="relative">
+<span class="absolute left-4 top-3 text-slate-400 material-symbols-outlined text-[20px]">mail</span>
+<input class="w-full rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-600 bg-white dark:bg-surface-dark h-12 pl-11 pr-4 text-base placeholder:text-slate-400" placeholder="email@domain.com" value="alex.johnson@example.com"/>
+</div>
+</label>
+<label class="flex flex-col gap-2 md:col-span-2">
+<span class="text-slate-700 dark:text-white text-sm font-medium">Bio</span>
+<textarea class="w-full rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-slate-300 dark:border-slate-600 bg-white dark:bg-surface-dark p-4 text-base placeholder:text-slate-400 min-h-[100px] resize-y" placeholder="Tell us a little about yourself...">Product Designer based in San Francisco. Loves coffee and sketching.</textarea>
+<p class="text-xs text-slate-500 dark:text-slate-400">Brief description for your profile. URLs are hyperlinked.</p>
+</label>
+</div>
+<div class="flex justify-end pt-4">
+<button class="px-6 py-2.5 bg-primary hover:bg-blue-600 text-white font-medium rounded-lg transition-colors shadow-lg shadow-blue-500/20">Save Changes</button>
+</div>
+</div>
+<hr class="border-slate-200 dark:border-border-dark"/>
+<!-- Appearance Section (Preview) -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-1">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold">Appearance</h3>
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm">Customize how KeepClone looks on your device.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<!-- Light Theme Option -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="theme" type="radio"/>
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-video rounded-lg border-2 border-slate-200 dark:border-border-dark peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary/20 bg-[#f6f7f8] overflow-hidden relative transition-all">
+<!-- Abstract representation of light UI -->
+<div class="absolute top-0 left-0 w-full h-3 bg-white border-b border-gray-200"></div>
+<div class="absolute top-3 left-0 w-8 h-full bg-white border-r border-gray-200"></div>
+<div class="absolute top-6 left-12 w-20 h-2 bg-gray-200 rounded"></div>
+<div class="absolute top-10 left-12 w-16 h-12 bg-white rounded border border-gray-200 shadow-sm"></div>
+<div class="absolute top-10 left-32 w-16 h-12 bg-white rounded border border-gray-200 shadow-sm"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">Light</span>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[20px]">check_circle</span>
+</div>
+</div>
+</label>
+<!-- Dark Theme Option -->
+<label class="cursor-pointer group relative">
+<input checked="" class="peer sr-only" name="theme" type="radio"/>
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-video rounded-lg border-2 border-slate-200 dark:border-border-dark peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary/20 bg-[#101922] overflow-hidden relative transition-all">
+<!-- Abstract representation of dark UI -->
+<div class="absolute top-0 left-0 w-full h-3 bg-[#1c2127] border-b border-[#283039]"></div>
+<div class="absolute top-3 left-0 w-8 h-full bg-[#1c2127] border-r border-[#283039]"></div>
+<div class="absolute top-6 left-12 w-20 h-2 bg-[#283039] rounded"></div>
+<div class="absolute top-10 left-12 w-16 h-12 bg-[#1c2127] rounded border border-[#283039]"></div>
+<div class="absolute top-10 left-32 w-16 h-12 bg-[#1c2127] rounded border border-[#283039]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">Dark</span>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[20px]">check_circle</span>
+</div>
+</div>
+</label>
+<!-- System Theme Option -->
+<label class="cursor-pointer group relative">
+<input class="peer sr-only" name="theme" type="radio"/>
+<div class="flex flex-col gap-3">
+<div class="w-full aspect-video rounded-lg border-2 border-slate-200 dark:border-border-dark peer-checked:border-primary peer-checked:ring-2 peer-checked:ring-primary/20 bg-gradient-to-br from-[#f6f7f8] from-50% to-[#101922] to-50% overflow-hidden relative transition-all">
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white">System</span>
+<span class="material-symbols-outlined text-primary opacity-0 peer-checked:opacity-100 text-[20px]">check_circle</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<hr class="border-slate-200 dark:border-border-dark"/>
+<!-- Sync & Data Preview -->
+<div class="flex flex-col gap-6">
+<div class="flex flex-col gap-1">
+<h3 class="text-slate-900 dark:text-white text-xl font-bold">Sync &amp; Storage</h3>
+<p class="text-slate-500 dark:text-[#9dabb9] text-sm">Manage your cloud data and local cache.</p>
+</div>
+<div class="bg-white dark:bg-[#111418] border border-slate-200 dark:border-border-dark rounded-xl p-6">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-lg">
+<span class="material-symbols-outlined">cloud_done</span>
+</div>
+<div>
+<p class="text-slate-900 dark:text-white font-medium text-sm">Sync Status: Up to date</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Last synced: Just now</p>
+</div>
+</div>
+<button class="text-primary hover:text-blue-400 text-sm font-medium">Sync Now</button>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-xs text-slate-500 dark:text-slate-400">
+<span>Storage Used</span>
+<span>1.2 GB / 5 GB</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-[#283039] rounded-full h-2.5 overflow-hidden">
+<div class="bg-primary h-2.5 rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="pt-6">
+<div class="rounded-xl border border-red-200 dark:border-red-900/30 bg-red-50 dark:bg-red-900/10 p-6">
+<h4 class="text-red-700 dark:text-red-400 font-bold text-base mb-2">Danger Zone</h4>
+<p class="text-red-600/80 dark:text-red-300/70 text-sm mb-4">Once you delete your account, there is no going back. Please be certain.</p>
+<button class="px-4 py-2 bg-white dark:bg-red-950 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm font-medium rounded-lg hover:bg-red-50 dark:hover:bg-red-900/40 transition-colors">Delete Account</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-surface-dark text-white px-4 py-3 rounded-lg shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none z-50">
+<span id="toastMessage" class="text-sm font-medium">Saved!</span>
+</div>
+
+<!-- Delete Account Modal -->
+<div id="deleteModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200">
+<div class="bg-white dark:bg-[#1c2630] rounded-xl p-6 max-w-md w-full mx-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Delete Account?</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm mb-6">This action cannot be undone. All your notes, labels, and settings will be permanently deleted.</p>
+<div class="flex gap-3 justify-end">
+<button id="cancelDelete" class="px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Cancel</button>
+<button id="confirmDelete" class="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors">Delete Account</button>
+</div>
+</div>
+</div>
+
+<script>
+// Toast notification
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    toastMessage.textContent = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+    }, 2000);
+}
+
+// Theme toggle button in header
+const themeToggleBtn = document.getElementById('themeToggle');
+const themeIconEl = document.getElementById('themeIcon');
+
+function updateHeaderThemeIcon() {
+    if (themeIconEl) {
+        themeIconEl.textContent = document.documentElement.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+    }
+}
+
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', function() {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        updateHeaderThemeIcon();
+        // Update radio buttons to match
+        themeRadios[isDark ? 1 : 0].checked = true;
+        showToast(isDark ? 'Dark mode enabled' : 'Light mode enabled');
+    });
+}
+
+// Theme switching via radio buttons
+const themeRadios = document.querySelectorAll('input[name="theme"]');
+themeRadios.forEach((radio, index) => {
+    radio.addEventListener('change', function() {
+        const html = document.documentElement;
+        if (index === 0) { // Light
+            html.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+            showToast('Light theme applied');
+        } else if (index === 1) { // Dark
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+            showToast('Dark theme applied');
+        } else { // System
+            localStorage.setItem('theme', 'system');
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                html.classList.add('dark');
+            } else {
+                html.classList.remove('dark');
+            }
+            showToast('System theme applied');
+        }
+        updateHeaderThemeIcon();
+    });
+});
+
+// Save Changes button
+document.querySelector('button.bg-primary').addEventListener('click', function() {
+    const name = document.querySelector('input[placeholder="Your name"]').value;
+    const email = document.querySelector('input[placeholder="email@domain.com"]').value;
+    const bio = document.querySelector('textarea').value;
+    
+    localStorage.setItem('userProfile', JSON.stringify({ name, email, bio }));
+    showToast('Changes saved successfully!');
+});
+
+// Change Avatar button
+document.querySelector('button.flex-1').addEventListener('click', function() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const avatars = document.querySelectorAll('[style*="background-image"]');
+                avatars.forEach(avatar => {
+                    avatar.style.backgroundImage = `url("${e.target.result}")`;
+                });
+                showToast('Avatar updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    input.click();
+});
+
+// Sync Now button
+document.querySelector('button.text-primary.hover\\:text-blue-400').addEventListener('click', function() {
+    this.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm">sync</span>';
+    setTimeout(() => {
+        this.textContent = 'Sync Now';
+        showToast('Synced successfully!');
+    }, 1500);
+});
+
+// Delete Account
+const deleteBtn = document.querySelector('.bg-red-50 button, .bg-red-900\\/10 button');
+const deleteModal = document.getElementById('deleteModal');
+const cancelDelete = document.getElementById('cancelDelete');
+const confirmDelete = document.getElementById('confirmDelete');
+
+deleteBtn.addEventListener('click', function() {
+    deleteModal.classList.remove('opacity-0', 'pointer-events-none');
+    deleteModal.classList.add('opacity-100');
+});
+
+cancelDelete.addEventListener('click', function() {
+    deleteModal.classList.add('opacity-0', 'pointer-events-none');
+    deleteModal.classList.remove('opacity-100');
+});
+
+confirmDelete.addEventListener('click', function() {
+    localStorage.clear();
+    deleteModal.classList.add('opacity-0', 'pointer-events-none');
+    showToast('Account deleted');
+    setTimeout(() => {
+        window.location.href = '../notes_list_dashboard/code.html';
+    }, 1500);
+});
+
+deleteModal.addEventListener('click', function(e) {
+    if (e.target === this) {
+        deleteModal.classList.add('opacity-0', 'pointer-events-none');
+        deleteModal.classList.remove('opacity-100');
+    }
+});
+
+// Sidebar navigation
+document.querySelectorAll('aside nav a').forEach((link, index) => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelectorAll('aside nav a').forEach(l => {
+            l.classList.remove('bg-primary/10', 'text-primary', 'dark:border-primary/20');
+            l.classList.add('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-surface-dark');
+        });
+        this.classList.add('bg-primary/10', 'text-primary', 'dark:border-primary/20');
+        this.classList.remove('text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-surface-dark');
+        
+        const sections = ['General', 'Account', 'Appearance', 'Sync & Data', 'About'];
+        showToast(`${sections[index]} section selected`);
+    });
+});
+
+// Load saved theme preference
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'light') {
+    themeRadios[0].checked = true;
+    document.documentElement.classList.remove('dark');
+} else if (savedTheme === 'dark') {
+    themeRadios[1].checked = true;
+    document.documentElement.classList.add('dark');
+} else if (savedTheme === 'system') {
+    themeRadios[2].checked = true;
+}
+
+// Load saved profile
+const savedProfile = localStorage.getItem('userProfile');
+if (savedProfile) {
+    const profile = JSON.parse(savedProfile);
+    document.querySelector('input[placeholder="Your name"]').value = profile.name || '';
+    document.querySelector('input[placeholder="email@domain.com"]').value = profile.email || '';
+    document.querySelector('textarea').value = profile.bio || '';
+}
+
+// Update header icon on load
+updateHeaderThemeIcon();
+</script>
+</body></html>
